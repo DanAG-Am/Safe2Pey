@@ -101,7 +101,7 @@ The Shopify app's credentials and offline token/refresh-token pairs are kept in 
 
 ## API contract and state flow
 
-See [PEY_SHOPIFY_INTEGRATION.md](PEY_SHOPIFY_INTEGRATION.md) for the Pey/Shopify API endpoints, webhook signatures, and demo script.
+See [TESTING_REAL_APIS.md](TESTING_REAL_APIS.md) for the Pey/Shopify API endpoints, webhook signatures, and demo script.
 
 ```text
 Shopify manual payment order
@@ -113,10 +113,3 @@ Shopify manual payment order
 ```
 
 The app proxy exposes only a signed read of the order's payment status/QR. The OAuth flow validates the callback HMAC, shop domain and one-time state. Failed Shopify/Pey operations return explicit errors; payment state is retained for merchant review rather than silently treated as success.
-
-## Prototype limitations / launch checklist
-
-- No full Shopify Payments app, card processing, COD cash collection, automated WhatsApp/email, automatic refund, accounting/SAT workflow, or beneficiary payout.
-- The expiry scheduler marks orders expired in Safe2Pey only. Merchants decide whether to cancel an unpaid Shopify order.
-- Test the Shopify extension on an actual development checkout and the end-to-end webhook flow with an authorized low-value payment before presenting it as live. The workspace cannot authenticate to a Shopify store, Pey account, or AWS account by itself.
-- Before real customers: add access control/roles, abuse protection, operational monitoring, recovery/reconciliation, privacy review, and production-grade error recovery. Do not use for third-party funds.
