@@ -1,0 +1,22 @@
+client_id = "SET_FROM_SHOPIFY_DEV_DASHBOARD"
+name = "Safe2Pey"
+application_url = "https://REPLACE_WITH_CDK_APP_URL"
+embedded = false
+
+[access_scopes]
+scopes = "read_orders,write_orders,write_app_proxy"
+
+[auth]
+redirect_urls = ["https://REPLACE_WITH_CDK_APP_URL/auth/callback"]
+
+[webhooks]
+api_version = "2026-10"
+
+[[webhooks.subscriptions]]
+topics = ["orders/create", "orders/cancelled", "app/uninstalled"]
+uri = "https://REPLACE_WITH_CDK_APP_URL/webhooks/shopify"
+
+[app_proxy]
+url = "/proxy"
+prefix = "apps"
+subpath = "safe2pey"

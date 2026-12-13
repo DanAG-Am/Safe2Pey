@@ -1,0 +1,14 @@
+{
+  "name": "safe2pey-shopify",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "shopify app build",
+    "dev": "shopify app dev",
+    "link": "shopify app config link",
+    "deploy": "shopify app deploy"
+  },
+  "devDependencies": {
+    "@shopify/cli": "^3.85.1"
+  }
+}

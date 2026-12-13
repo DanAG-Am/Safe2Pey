@@ -1,0 +1,20 @@
+api_version = "2026-10"
+
+[[extensions]]
+name = "Pago CoDi de Safe2Pey"
+handle = "safe2pey-payment-status"
+type = "ui_extension"
+
+  [extensions.capabilities]
+  network_access = true
+
+  [[extensions.targeting]]
+  module = "./src/index.jsx"
+  target = "purchase.thank-you.block.render"
+
+[settings]
+  [[settings.fields]]
+  key = "shop_domain"
+  type = "single_line_text_field"
+  name = "Dominio .myshopify.com"
+  description = "Dominio de la tienda usado para consultar el QR firmado del pedido."
